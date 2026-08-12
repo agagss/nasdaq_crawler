@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Main Page</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'crawler/js/style/color_click.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'crawler/css/style.css' %}">
+    <script type="module">
+        import { initPixelPets } from "{% static 'crawler/js/style/pet.js' %}";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const pets = initPixelPets("{% static 'crawler/img/mouse.png' %}");
+
+            document.getElementById("spawn-mouse").addEventListener("click", () => {
+                pets.addMouse();
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div class="center-screen">
+        <h1 style="--size: 60px;" class="text-rainbow">Lemme guess, ur here for money</h1>
+        <h1 style="--size: 25px;" class="text-rainbow" id="spawn-mouse">or u just want to play with some hamsters?</h1>
+        <div class="gap" style="--h: 100px;"></div>
+
+        <div class="button-container">
+            <a href="{% url 'nasdaq_option' %}" style="--size: 30px;" class="btn-link">Go to Option</a>
+            <div class="gap" style="--h: 90px;"></div>
+            <a href="{% url 'nasdaq_stock' %}" style="--size: 30px;" class="btn-link">Go to NASDAQ Stock</a>
+        </div>
+    </div>
+    
+</body>
+</html>

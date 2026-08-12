@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Date Slider Form</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="module">
+        import { updateStock } from "{% static 'crawler/js/stock/ajax_stock.js' %}";
+        window.updateStock = updateStock;
+    </script>
+    <script type="module" src="{% static 'crawler/js/ajax.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'crawler/css/style.css' %}">
+    {{ form.media }}
+</head>
+
+<body>
+    <div class="center-screen">
+        <h1 style="--size: 60px;" class="text-rainbow">NASDAQ Industries</h1>
+
+        <form name="industry-form" class='form' method="POST">
+            {% csrf_token %}
+            {{ industry_form.as_p }}
+            <button class ='btn-link' 
+                    type="submit" 
+                    name="button-id" 
+                    value="plot-industry"
+            >
+                Select Industry
+            </button>
+
+
+            <div class="gap" style="--h: 90px;"></div>
+            
+        
+        </form>
+
+        <div id="res-update-stock" class="result-display"></div>
+        <div class="gap" style="--h: 10px;"></div>
+
+        <a class ='btn-link' href="{% url 'mainpage' %}">Go Back</a>
+
+    </div>
+</body>
+
+</html>

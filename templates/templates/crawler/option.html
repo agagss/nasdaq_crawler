@@ -1,0 +1,72 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Option Arbitrage</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="module" src="{% static 'crawler/js/option/option.js' %}"></script>
+    <script type="module">
+        import { findArbitrage, findArbitrageFull } from "{% static 'crawler/js/option/ajax_option.js' %}";
+        window.findArbitrage = findArbitrage;
+        window.findArbitrageFull = findArbitrageFull;
+    </script>
+
+    <script type="module" src="{% static 'crawler/js/ajax.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'crawler/css/style.css' %}">
+    {{ form.media }}
+</head>
+
+<body>
+    <div class="center-screen">
+        <h1 style="--size: 60px" class="text-rainbow">Option Arbitrage</h1>
+
+
+        <span class="tooltip" style="display: block; width: 25px; margin-left: 6px;">?
+            <span class="tooltip-text">
+                According to Merton's early exercise theorem, most of the time the american call should not be executed until the near expiration.
+                But big dividends can disturb this theroem, which can disrupt the logic for concave/convex strategy.
+                So stocks with a high average dividend(>1%) yield are excluded if their dividend dates are before the expiritoon.
+            </span>
+        </span>
+
+        
+        <form name="find-arbitrage" class="form" method="POST" novalidate>
+            {% csrf_token %}
+            {{ arbitrage_form.as_p }}
+            <button class ='btn ajax-btn-with-form' 
+                type="submit" 
+                button-id="find-arbitrage" 
+                data-form-name="find-arbitrage" 
+                data-response="res-find-arbitrage"
+                data-require-valid="true"
+                data-func="findArbitrage"
+            >
+            Find Arbitage
+            </button>
+
+            <button class ='btn ajax-btn-with-form'
+                type="submit" 
+                button-id="find-arbitrage-full" 
+                data-func="findArbitrageFull"
+                data-require-valid="false"
+                data-response="res-find-arbitrage-full"
+            >
+            check if arbitrage exists across all stocks (can be very slow!)
+            </button>
+        </form>
+
+        <div id="res-find-arbitrage" class="result-display"></div>
+        <div id="res-find-arbitrage-full" class="result-display"></div>
+
+        <div class="gap" style="--h: 90px;"></div>
+            <div class="gap" style="--h: 10px;"></div>
+            <a class ='btn-link' href="{% url 'mainpage' %}">Go Back</a>
+        </form>
+
+    </div>
+</body>
+
+</html>

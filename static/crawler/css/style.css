@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+  margin: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("../img/bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.center-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;   /* was: center */
+  align-items: center;
+
+  gap: 20px;
+  text-align: center;
+}
+
+/*misc*/
+.gap {
+  height: var(--h, 20px); /* default 20px */
+  width: 100%;
+}
+
+
+/*text*/
+.text {
+    display: block;                /* ← forces it into normal flow */
+    box-sizing: border-box;        /* ← padding included in width calculation */
+    width: 100%;                   /* ← fills parent, doesn't overflow */
+    
+    background: white;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    font-family: "Press Start 2P", monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #000;
+}
+
+.result-display {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin-top: 15px;
+
+    font-family: "Press Start 2P", monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1a0d00;
+
+    image-rendering: pixelated;
+}
+.result-display:not(:empty) {
+    padding: 15px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(80, 35, 5, 0.15) 0px,
+            rgba(80, 35, 5, 0.15) 3px,
+            transparent 3px,
+            transparent 8px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 200, 100, 0.08) 0px,
+            rgba(255, 200, 100, 0.08) 2px,
+            transparent 2px,
+            transparent 12px
+        ),
+        linear-gradient(
+            135deg,
+            #c47a32,
+            #8b4513
+        );
+
+    border: 4px solid #2b1405;
+
+    box-shadow:
+        4px 4px 0 #2b1405,
+        inset 0 0 0 4px #e0a15a;
+
+    border-radius: 0;
+}
+.result-display.fade-out {
+    animation: disappear 5s forwards;
+}
+@keyframes disappear {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+        visibility: hidden;
+    }
+}
+
+.text-rainbow {
+  font-family: "Press Start 2P", monospace;
+  font-size: var(--size, 20px);
+  text-transform: uppercase;
+
+  color: #000;
+  display: inline-block;
+
+  letter-spacing: 1px;
+
+  /* pixel crisp rendering */
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* subtle pixel depth */
+  text-shadow:
+    2px 2px 0 #2b2b2b;
+
+  transition: transform 0.2s ease;
+}
+.text-rainbow:hover {
+  transform: rotate(-3deg) scale(1.05);
+
+  background: linear-gradient(
+    90deg,
+    red,
+    orange,
+    yellow,
+    green,
+    cyan,
+    blue,
+    violet,
+    red
+  );
+
+  background-size: 300% 100%;
+  background-position: 0% 50%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: rainbowSlide 2s linear infinite;
+}
+@keyframes rainbowSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+
+
+
+
+/*button*/
+.btn {
+  display: inline-block;
+  background-color: #2f6b4f; /* dark green */
+  color: #e8f5ee;
+
+  font-size: var(--size, 20px);
+  padding: var(--pad, 15px);
+
+  border: 3px solid #1e4a35;
+  box-shadow: 4px 4px 0px #123024;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  font-family: "Press Start 2P", monospace;
+
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.btn:hover {
+  transform: scale(1.1) translate(-2px, -2px);
+
+  background-color: #256046; /* slightly darker on hover */
+
+  box-shadow: 8px 8px 0px #0f2a1f;
+}
+.btn:active {
+  transform: scale(1.05) translate(2px, 2px);
+
+  background-color: #1f523b; /* deeper press state */
+
+  box-shadow: 2px 2px 0px #0a1d15;
+}
+
+.btn-link {
+  display: inline-block;
+  background-color: #d84b8b;
+  color: #ffe6f1;
+
+  font-size: var(--size, 20px);
+  padding: var(--pad, 15px);
+
+  border: 3px solid #8c1f4d;
+  box-shadow: 4px 4px 0px #5a1230;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  font-family: "Press Start 2P", monospace;
+
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-link:hover {
+  transform: scale(1.1) translate(-2px, -2px);
+
+  box-shadow:
+    8px 8px 0px #5a1230;
+}
+.btn-link:active {
+  transform: scale(1.05) translate(2px, 2px);
+  box-shadow: 2px 2px 0px #5a1230;
+}
+
+
+
+
+/*form*/
+.form {
+  font-family: "Press Start 2P", monospace;
+  color: #000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  image-rendering: pixelated;
+}
+.form input {
+  font-family: "Press Start 2P", monospace;
+  font-size: var(--size, 12px);
+
+
+  padding: var(--pad, 15px);
+
+  border: 3px solid #8c1f4d;
+  box-shadow: 4px 4px 0px #5a1230;
+
+  outline: none;
+  background: #ffe6f1;
+  color: #000;
+
+  text-transform: uppercase;
+}
+.form label {
+  font-size: var(--size, 30px);
+  letter-spacing: 1px;
+  color: #000;
+}
+.form select {
+  font-family: "Press Start 2P", monospace;
+  font-size: var(--size, 12px);
+
+  padding: var(--pad, 15px);
+
+  border: 3px solid #8c1f4d;
+  box-shadow: 3px 3px 0px #5a1230;
+
+  background: #fff;
+  color: #000;
+
+  outline: none;
+}
+
+
+
+/*container*/
+/* container */
+.glass-panel {
+  display: none;
+  width: 90%;
+  max-width: 1400px;
+  min-height: 80vh;
+
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 20px;
+  box-sizing: border-box;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+
+.glass-cell {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  overflow: visible; /* so dropdowns aren't clipped at cell edges */
+}
+
+
+/*tooltip*/
+.tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+ 
+  width: 22px;
+  height: 22px;
+ 
+  margin-left: auto;
+ 
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  color: #ffe6f1;
+ 
+  background-color: #d84b8b;
+  border: 2px solid #8c1f4d;
+  box-shadow: 2px 2px 0px #5a1230;
+  border-radius: 50%;
+ 
+  cursor: help;
+  user-select: none;
+ 
+  vertical-align: middle;
+}
+.tooltip:hover {
+  transform: scale(1.1);
+  background-color: #c23d79;
+}
+.tooltip .tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+ 
+  position: absolute;
+  top: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+ 
+  width: 500px;
+ 
+  padding: 10px;
+ 
+  background: #2b1405;
+  color: #ffe6f1;
+  border: 2px solid #e0a15a;
+  box-shadow: 3px 3px 0px #000;
+ 
+  font-family: "Press Start 2P", monospace;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+  text-transform: none;
+ 
+  z-index: 10;
+ 
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+
+
+/* Plotly pixel theme overrides - target the SVG text Plotly renders */
+.js-plotly-plot .plotly text {
+    font-family: "Press Start 2P", monospace !important;
+}
+
+.js-plotly-plot .gtitle {
+    font-family: "Press Start 2P", monospace !important;
+    text-transform: uppercase;
+}
+
+.js-plotly-plot .xtick text,
+.js-plotly-plot .ytick text,
+.js-plotly-plot .legendtext {
+    font-family: "Press Start 2P", monospace !important;
+    font-size: 9px !important;
+}
+
+/* background - wrap the chart div, not the SVG itself */
+.pixel-chart-container {
+    background: #e0e0e0;
+    border: 4px solid #2b1405;
+    box-shadow: 4px 4px 0 #2b1405, inset 0 0 0 4px #e0a15a;
+    padding: 10px;
+}
+
+.js-plotly-plot .bg {
+    fill: #dedede !important;
+}
+
+.js-plotly-plot .gridlayer path {
+    stroke: #0b0b0b !important;
+    stroke-dasharray: 2,2 !important;
+}

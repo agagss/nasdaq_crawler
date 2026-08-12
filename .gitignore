@@ -1,0 +1,84 @@
+# ── Secrets / private config ──────────────────────────────
+# Django settings that hold SECRET_KEY, DB creds, API keys, etc.
+settings.py
+**/settings_local.py
+**/local_settings.py
+.env
+.env.*
+*.env
+
+# uWSGI config/sockets/logs (often contains paths, ports, or embedded secrets)
+*.ini
+!requirements.ini
+uwsgi.ini
+uwsgi_*.ini
+*.sock
+*.pid
+
+# nginx/gunicorn/systemd local configs if kept in-repo
+*.service
+nginx.conf
+gunicorn.conf.py
+
+# credentials / keys / certs
+*.pem
+*.key
+*.crt
+*.p12
+credentials.json
+secrets.json
+*_secret*
+
+# ── Django ──────────────────────────────────────────────────
+*.log
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+/static_root/
+
+# migrations you don't want tracked (uncomment if desired)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# virtual environments
+.venv/
+venv/
+env/
+ENV/
+runtime/
+
+# ── Editor / OS junk ───────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Crawler-specific working data (adjust as needed) ───────
+/uploads/
+/upload_chunks/
+*.crawled
+*.cache
